@@ -46,6 +46,7 @@ export default async function PublicoLayout({ children }: { children: React.Reac
         tiktok={cfg?.tiktok_url}
         spotify={cfg?.spotify_url}
         youtube={cfg?.youtube_url}
+        whatsapp={cfg?.whatsapp_url}
       />
 
       <footer className="relative bg-linear-to-br from-[#0b3d3a] via-verde-oscuro to-verde text-white/85 pt-20 pb-10 mt-24 overflow-hidden">
@@ -118,6 +119,7 @@ export default async function PublicoLayout({ children }: { children: React.Reac
             <ul className="space-y-2 text-sm">
               {cfg?.direccion && <li>📍 {cfg.direccion}</li>}
               {cfg?.telefono  && <li>📞 {cfg.telefono}</li>}
+              {cfg?.whatsapp_url && <li>💬 <a href={cfg.whatsapp_url} target="_blank" rel="noopener noreferrer" className="hover:text-verde-claro">Escríbenos por WhatsApp</a></li>}
               {cfg?.email     && <li>✉️ <a href={`mailto:${cfg.email}`} className="hover:text-verde-claro">{cfg.email}</a></li>}
               {cfg?.email2    && <li>📧 <a href={`mailto:${cfg.email2}`} className="hover:text-verde-claro">{cfg.email2}</a></li>}
               {cfg?.horario   && <li className="opacity-70 text-xs mt-1">🕐 {cfg.horario}</li>}

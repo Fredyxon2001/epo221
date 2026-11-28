@@ -4,6 +4,7 @@ type Props = {
   tiktok?: string | null;
   spotify?: string | null;
   youtube?: string | null;
+  whatsapp?: string | null;
 };
 
 // Iconos SVG inline (24x24 viewBox, se escalan vía className)
@@ -34,8 +35,16 @@ const YT = (
   </svg>
 );
 
-export function FloatingSocial({ facebook, instagram, tiktok, spotify, youtube }: Props) {
+const WA = (
+  <svg viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7">
+    <path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.07.89.9-2.99-.2-.31a8.2 8.2 0 1 1 6.85 3.74Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.1-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31c-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.73 2.64 4.2 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.15-1.17-.06-.1-.23-.17-.47-.29Z" />
+  </svg>
+);
+
+export function FloatingSocial({ facebook, instagram, tiktok, spotify, youtube, whatsapp }: Props) {
   const links = [
+    // WhatsApp va primero: es el canal de contacto directo con la escuela.
+    { href: whatsapp,  label: 'WhatsApp de la escuela', icon: WA, bg: 'bg-[#25D366]' },
     { href: facebook,  label: 'Facebook',  icon: FB, bg: 'bg-[#1877F2]' },
     { href: instagram, label: 'Instagram', icon: IG, bg: 'bg-linear-to-tr from-[#feda75] via-[#d62976] to-[#4f5bd5]' },
     { href: tiktok,    label: 'TikTok',    icon: TT, bg: 'bg-black' },
