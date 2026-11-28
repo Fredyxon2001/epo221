@@ -9,7 +9,7 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 
 const schema = z.object({
-  ciclo_id:       z.string().uuid(),
+  ciclo_id:       z.guid(),
   numero:         z.coerce.number().int().min(1).max(6),
   nombre:         z.string().max(100).optional().nullable(),
   abre_captura:   z.string().optional().nullable(),

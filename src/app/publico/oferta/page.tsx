@@ -3,6 +3,12 @@ import { Reveal } from '@/components/publico/Reveal';
 import { SectionHeader } from '@/components/publico/SectionHeader';
 import { AuroraBg } from '@/components/publico/AuroraBg';
 
+export const metadata = {
+  title: "Oferta educativa · EPO 221",
+  description: "Plan de estudios de Bachillerato General de la EPO 221: semestres, campos disciplinares y materias.",
+  alternates: { canonical: "/publico/oferta" },
+};
+
 export const revalidate = 60;
 
 const SEMESTRE_COLORS = [

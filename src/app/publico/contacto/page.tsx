@@ -5,6 +5,12 @@ import { SectionHeader } from '@/components/publico/SectionHeader';
 import { AuroraBg } from '@/components/publico/AuroraBg';
 import { ConsentMap } from '@/components/ConsentMap';
 
+export const metadata = {
+  title: "Contacto · EPO 221",
+  description: "Dirección, teléfono, correo y horario de atención de la Escuela Preparatoria Oficial No. 221 \"Nicolás Bravo\".",
+  alternates: { canonical: "/publico/contacto" },
+};
+
 export const revalidate = 120;
 
 export default async function Contacto() {

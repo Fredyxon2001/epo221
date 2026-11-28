@@ -13,6 +13,12 @@ import { AuroraBg } from '@/components/publico/AuroraBg';
 import { ValorCard } from '@/components/publico/ValorCard';
 import { MagneticLink } from '@/components/publico/MagneticButton';
 
+export const metadata = {
+  title: "EPO 221 \"Nicolás Bravo\" — Preparatoria Oficial",
+  description: "Bachillerato general en el Estado de México: oferta educativa, convocatorias, noticias, recorrido y acceso al portal escolar de la EPO 221.",
+  alternates: { canonical: "/publico" },
+};
+
 export const revalidate = 60;
 
 export default async function PublicoHome() {

@@ -16,7 +16,7 @@ export async function crearCiclo(formData: FormData) {
 export async function transicionCiclo(formData: FormData) {
   const { client } = await requireAccess(['admin','staff','director'], 'ciclos:transicion');
   await validateFormData(formData);
-  const row = z.object({ id: z.string().uuid(), accion: z.enum(['activar','cerrar','reabrir']), motivo: z.string().trim().min(10).max(1000), confirmar: z.literal('on') }).safeParse(Object.fromEntries(formData));
+  const row = z.object({ id: z.guid(), accion: z.enum(['activar','cerrar','reabrir']), motivo: z.string().trim().min(10).max(1000), confirmar: z.literal('on') }).safeParse(Object.fromEntries(formData));
   if (!row.success) redirect('/admin/ciclos?error=confirmacion');
   const { error } = await client.rpc('security_cycle_transition', { p_cycle: row.data.id, p_action: row.data.accion, p_reason: row.data.motivo });
   revalidatePath('/admin/ciclos');

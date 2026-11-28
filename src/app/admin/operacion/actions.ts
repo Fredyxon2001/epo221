@@ -9,11 +9,11 @@ import { policySourcesFor, publicPolicyFingerprint } from '@/lib/operation-publi
 
 function finish(status: string): never { revalidatePath('/admin/operacion'); redirect(`/admin/operacion?status=${status}`); }
 function databaseStatus(code: string | undefined) { return code === '40001' || code === 'PGRST116' ? 'cambio' : code === '23514' ? 'incompleto' : 'error'; }
-const identitySchema = z.object({ id: z.string().uuid(), revision: z.coerce.number().int().positive() });
+const identitySchema = z.object({ id: z.guid(), revision: z.coerce.number().int().positive() });
 export async function guardarRevision(formData: FormData): Promise<void> {
   const { client } = await requireAccess(['admin', 'staff', 'director'], 'operacion:guardar');
   await validateFormData(formData);
-  const schema = identitySchema.extend({ titulo: z.string().trim().min(1).max(200), area_responsable: z.string().trim().min(1).max(120), periodicidad_dias: z.coerce.number().int().min(1).max(366), ciclo_id: z.string().uuid().nullable(), folio_referencia: z.string().trim().max(200), referencia_url: z.string().trim().max(2000), detalle: z.string().trim().max(12000), fecha_revision: z.string().nullable(), proxima_revision: z.string().nullable(), objetivo_rpo_minutos: z.coerce.number().int().min(0).max(43200).nullable(), objetivo_rto_minutos: z.coerce.number().int().min(1).max(43200).nullable() });
+  const schema = identitySchema.extend({ titulo: z.string().trim().min(1).max(200), area_responsable: z.string().trim().min(1).max(120), periodicidad_dias: z.coerce.number().int().min(1).max(366), ciclo_id: z.guid().nullable(), folio_referencia: z.string().trim().max(200), referencia_url: z.string().trim().max(2000), detalle: z.string().trim().max(12000), fecha_revision: z.string().nullable(), proxima_revision: z.string().nullable(), objetivo_rpo_minutos: z.coerce.number().int().min(0).max(43200).nullable(), objetivo_rto_minutos: z.coerce.number().int().min(1).max(43200).nullable() });
   const input = schema.safeParse(Object.fromEntries(['id', 'revision', 'titulo', 'area_responsable', 'periodicidad_dias', 'ciclo_id', 'folio_referencia', 'referencia_url', 'detalle', 'fecha_revision', 'proxima_revision', 'objetivo_rpo_minutos', 'objetivo_rto_minutos'].map(key => [key, formData.get(key) || (['ciclo_id', 'fecha_revision', 'proxima_revision', 'objetivo_rpo_minutos', 'objetivo_rto_minutos'].includes(key) ? null : '')])));
   if (!input.success || !safeReferenceUrl(input.data.referencia_url) || !validReviewDates(input.data.fecha_revision, input.data.proxima_revision)) finish('invalido');
   const { id, revision, ...values } = input.data;

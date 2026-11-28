@@ -5,6 +5,12 @@ import { MotionItem } from '@/components/publico/MotionItem';
 import { SectionHeader } from '@/components/publico/SectionHeader';
 import { AuroraBg } from '@/components/publico/AuroraBg';
 
+export const metadata = {
+  title: "Noticias · EPO 221",
+  description: "Avisos y noticias de la vida académica, cultural y deportiva de la Escuela Preparatoria Oficial No. 221 \"Nicolás Bravo\".",
+  alternates: { canonical: "/publico/noticias" },
+};
+
 export const revalidate = 60;
 
 export default async function Noticias() {

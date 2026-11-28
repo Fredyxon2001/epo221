@@ -6,6 +6,12 @@ import { MotionItem } from '@/components/publico/MotionItem';
 import { SectionHeader } from '@/components/publico/SectionHeader';
 import { AuroraBg } from '@/components/publico/AuroraBg';
 
+export const metadata = {
+  title: "Galería · EPO 221",
+  description: "Álbumes fotográficos de eventos y actividades de la EPO 221 \"Nicolás Bravo\".",
+  alternates: { canonical: "/publico/albumes" },
+};
+
 export const revalidate = 60;
 
 export default async function PublicoAlbumes() {

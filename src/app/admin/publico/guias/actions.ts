@@ -7,7 +7,7 @@ import { revalidatePath } from 'next/cache';
 export async function guardarGuia(formData:FormData) {
   const {client}=await requireAccess(['admin','staff','director'],'publico:guia');
   await validateFormData(formData);
-  const values=z.object({ciclo_id:z.string().uuid(),titulo:z.string().trim().min(1).max(200),requisitos:z.string().max(10000),fechas:z.string().max(10000),preguntas:z.string().max(10000)}).safeParse(Object.fromEntries(formData));
+  const values=z.object({ciclo_id:z.guid(),titulo:z.string().trim().min(1).max(200),requisitos:z.string().max(10000),fechas:z.string().max(10000),preguntas:z.string().max(10000)}).safeParse(Object.fromEntries(formData));
   if(!values.success)redirect('/admin/publico/guias?error=datos');
   const ciclo=await client.from('ciclos_escolares').select('codigo').eq('id',values.data.ciclo_id).single();
   if(ciclo.error)redirect('/admin/publico/guias?error=ciclo');

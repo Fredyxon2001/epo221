@@ -6,6 +6,12 @@ import { AuroraBg } from '@/components/publico/AuroraBg';
 import { ArticuloMarkdown } from '@/components/publico/ArticuloMarkdown';
 import { convocatoriaStatus, formatSchoolDate, schoolToday } from '@/lib/public-convocatorias';
 
+export const metadata = {
+  title: "Convocatorias · EPO 221",
+  description: "Convocatorias vigentes de ingreso, becas y trámites de la Escuela Preparatoria Oficial No. 221.",
+  alternates: { canonical: "/publico/convocatorias" },
+};
+
 export const revalidate = 60;
 
 export default async function Convocatorias() {

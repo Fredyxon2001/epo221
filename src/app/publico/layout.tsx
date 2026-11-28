@@ -10,6 +10,7 @@ import { PageBackdrop } from '@/components/publico/PageBackdrop';
 import { GobiernoBanner } from '@/components/publico/GobiernoBanner';
 import { publicHelpLinks } from "@/lib/help/public-links";
 import { PublicGuideEntry } from '@/components/help/PublicGuideEntry';
+import { JsonLd, organizacionEscolar } from '@/components/publico/JsonLd';
 
 export default async function PublicoLayout({ children }: { children: React.ReactNode }) {
   const supabase = (await createClient());
@@ -30,6 +31,7 @@ export default async function PublicoLayout({ children }: { children: React.Reac
 
   return (
     <PublicMotion><div className="public-site min-h-screen bg-transparent flex flex-col relative overflow-x-clip">
+      <JsonLd data={organizacionEscolar(cfg)} />
       <a href="#contenido-publico" className="skip-link">Saltar al contenido</a>
       <PageBackdrop logo={cfg?.logo_url}/>
       <ScrollProgress />

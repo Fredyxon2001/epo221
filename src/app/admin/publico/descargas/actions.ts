@@ -10,7 +10,7 @@ import { safePublicDocumentUrl } from '@/lib/public-guidance';
 export async function guardarDocumento(formData: FormData) {
   const { client } = await requireAccess(['admin','staff','director'], 'publico:documento');
   await validateFormData(formData);
-  const schema=z.object({id:z.string().uuid().optional(),titulo:z.string().trim().min(1).max(200),descripcion:z.string().trim().max(2000),audiencia:z.enum(['inscripcion','reinscripcion','general']),ciclo_id:z.string().uuid().nullable(),version:z.string().trim().min(1).max(100),pdf_url:z.string().max(2000),docx_url:z.string().max(2000)});
+  const schema=z.object({id:z.guid().optional(),titulo:z.string().trim().min(1).max(200),descripcion:z.string().trim().max(2000),audiencia:z.enum(['inscripcion','reinscripcion','general']),ciclo_id:z.guid().nullable(),version:z.string().trim().min(1).max(100),pdf_url:z.string().max(2000),docx_url:z.string().max(2000)});
   const values=schema.parse({id:formData.get('id') || undefined,titulo:formData.get('titulo'),descripcion:formData.get('descripcion') ?? '',audiencia:formData.get('audiencia'),ciclo_id:formData.get('ciclo_id') || null,version:formData.get('version'),pdf_url:formData.get('pdf_url') ?? '',docx_url:formData.get('docx_url') ?? ''});
   if (!safePublicDocumentUrl(values.pdf_url,'pdf') || !safePublicDocumentUrl(values.docx_url,'docx')) throw new Error('Utiliza archivos PDF/DOCX del sitio o de su almacenamiento institucional.');
   const vigente=formData.get('vigente')==='on';

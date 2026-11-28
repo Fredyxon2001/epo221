@@ -13,8 +13,18 @@ import '@fontsource/playfair-display/latin-700.css';
 import '@fontsource/playfair-display/latin-900.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://epo221.edu.mx'),
   title: 'EPO 221 "Nicolás Bravo" — Preparatoria Oficial',
-  description: 'Sistema escolar de la Escuela Preparatoria Oficial No. 221',
+  description: 'Escuela Preparatoria Oficial No. 221 "Nicolás Bravo": bachillerato general en el Estado de México. Oferta educativa, convocatorias, noticias y portal escolar.',
+  // Imagen por defecto al compartir en WhatsApp/Facebook; las páginas con
+  // imagen propia (noticias, álbumes) la sustituyen.
+  openGraph: {
+    type: 'website',
+    locale: 'es_MX',
+    siteName: 'EPO 221 "Nicolás Bravo"',
+    images: [{ url: '/img/og-epo221.png', width: 1200, height: 630, alt: 'EPO 221 "Nicolás Bravo" — Escuela Preparatoria Oficial' }],
+  },
+  twitter: { card: 'summary_large_image', images: ['/img/og-epo221.png'] },
   manifest: '/manifest.json',
   applicationName: 'EPO 221',
   icons: {

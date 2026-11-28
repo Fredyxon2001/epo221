@@ -5,6 +5,12 @@ import { PublicGuideEntry } from '@/components/help/PublicGuideEntry';
 import { getPublicHelpLinks } from '@/lib/help/public-links.server';
 import { getHelpViewer } from '@/lib/help/viewer.server';
 
+export const metadata = {
+  title: "App móvil · EPO 221",
+  description: "Descarga la aplicación oficial de la EPO 221 para Android: calificaciones, horario, tareas, avisos y mensajes.",
+  alternates: { canonical: "/app-movil" },
+};
+
 export default async function AppMovilPage() {
   const [qrUrl, helpLinks, viewerIdentity] = await Promise.all([QRCode.toDataURL(APP_MOVIL.apkUrl, { width: 280, margin: 2 }), getPublicHelpLinks(), getHelpViewer()]);
 
